@@ -9,7 +9,9 @@ export default function SearchBar() {
   const { uiState, uiDispatch } = useCpuContext();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [searchTerm, setSearchTerm] = useState<string>(searchParams.get("search") || "");
+  const [searchTerm, setSearchTerm] = useState<string>(
+    searchParams.get("search") || "",
+  );
 
   // Set the search term into the URL params
   function handleSearch(event: React.SubmitEvent<HTMLFormElement>) {
@@ -19,7 +21,7 @@ export default function SearchBar() {
     const limit = searchParams.get("limit") || "8";
 
     // Set the search term into the URL params and reset the current page to the first one
-    setSearchParams({ search: searchTerm, page: "1",  limit });
+    setSearchParams({ search: searchTerm, page: "1", limit });
   }
 
   // Triggers when showing the search bar
@@ -27,7 +29,7 @@ export default function SearchBar() {
     // Get the current search term if available
     const search = searchParams.get("search") || "";
     setSearchTerm(search);
-    
+
     uiDispatch({ type: "TOGGLE_SEARCH" });
   }
 
@@ -37,7 +39,7 @@ export default function SearchBar() {
     const limit = searchParams.get("limit") || "8";
 
     // Remove the search term from the URL params and return to the first page
-    setSearchParams({ page: "1",  limit });
+    setSearchParams({ page: "1", limit });
 
     uiDispatch({ type: "TOGGLE_SEARCH" });
   }
@@ -47,15 +49,12 @@ export default function SearchBar() {
       <button
         id="show-search-button"
         type="button"
-        onClick={() => !uiState.showSearch ? handleShow() : handleHide()}
+        onClick={() => (!uiState.showSearch ? handleShow() : handleHide())}
       >
         {uiState.showSearch ? "Cancel" : "Search"}
       </button>
       {uiState.showSearch && (
-        <form 
-          onSubmit={(event) => handleSearch(event)}
-          className="search-form"
-        >
+        <form onSubmit={(event) => handleSearch(event)} className="search-form">
           <input
             type="search"
             id="search-bar-input"
@@ -63,10 +62,7 @@ export default function SearchBar() {
             defaultValue={searchParams.get("search") || ""}
             onChange={(e) => setSearchTerm(e.target.value.trimStart())}
           />
-          <button
-            id="submit-search-button"
-            type="submit"
-          >
+          <button id="submit-search-button" type="submit">
             Search
           </button>
         </form>

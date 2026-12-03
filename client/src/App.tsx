@@ -39,7 +39,11 @@ export default function App() {
   useEffect(() => {
     const page = searchParams.get("page");
 
-    if (typeof Number(page) !== "number" || Number(page) <= 0 || Number(page) > uiState.totalPages) {
+    if (
+      typeof Number(page) !== "number" ||
+      Number(page) <= 0 ||
+      Number(page) > uiState.totalPages
+    ) {
       // Get the current cards per page value if available
       const limit = searchParams.get("limit") || "8";
 
@@ -66,9 +70,9 @@ export default function App() {
         // Fetch the data
         dataDispatch({ type: "FETCH_START" });
         const response: GetAllResponse = await services.getAll(
-          `/api/cpus?limit=${limit}&offset=${(Number(page) - 1) * Number(limit)}&search=${search}`
+          `/api/cpus?limit=${limit}&offset=${(Number(page) - 1) * Number(limit)}&search=${search}`,
         );
-        
+
         // Set the total number of pages
         const totalPages = Math.ceil(response.count / Number(limit)) || 1;
         uiDispatch({ type: "SET_TOTAL_PAGES", payload: totalPages });

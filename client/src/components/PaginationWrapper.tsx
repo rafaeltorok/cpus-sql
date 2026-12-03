@@ -15,7 +15,7 @@ export default function PaginationWrapper() {
     const limit = searchParams.get("limit") || "8";
 
     // Get the current search term, if available
-    const search =  searchParams.get("search") || "";
+    const search = searchParams.get("search") || "";
 
     setSearchParams({ page: String(page), limit, search });
   };

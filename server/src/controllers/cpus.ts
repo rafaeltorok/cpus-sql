@@ -19,7 +19,11 @@ const cpusRouter = express.Router();
 // GET all data
 cpusRouter.get(
   "/",
-  async (req: Request<{ limit?: string, offset?: string, search?: string}>, res: Response, next: NextFunction) => {
+  async (
+    req: Request<{ limit?: string; offset?: string; search?: string }>,
+    res: Response,
+    next: NextFunction,
+  ) => {
     try {
       const { limit, offset, search } = req.query;
       const options: FindOptions = {};
@@ -37,11 +41,16 @@ cpusRouter.get(
       // Filters based on a search term, if available
       if (typeof search === "string" && search.trim()) {
         options.where = Sequelize.where(
-          Sequelize.fn("concat", Sequelize.col("manufacturer"), " ", Sequelize.col("model")),
+          Sequelize.fn(
+            "concat",
+            Sequelize.col("manufacturer"),
+            " ",
+            Sequelize.col("model"),
+          ),
           {
-            [Op.iLike]: `%${search}%`
-          }
-        )
+            [Op.iLike]: `%${search}%`,
+          },
+        );
       }
 
       // Send the database query, with the options defined above

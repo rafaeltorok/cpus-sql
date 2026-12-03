@@ -18,7 +18,7 @@ export type UiActions =
   | { type: "TOGGLE_SHOW_ALL" }
   | { type: "TOGGLE_ADD_FORM" }
   | { type: "TOGGLE_INDEX" }
-  | { type: "SET_TOTAL_PAGES", payload: number }
+  | { type: "SET_TOTAL_PAGES"; payload: number }
   | { type: "TOGGLE_LOADING_MESSAGE"; payload: boolean }
   | { type: "TOGGLE_NOTIFICATION_MESSAGE"; payload: boolean }
   | { type: "TOGGLE_CONFIRMATION_MESSAGE"; payload: boolean }
