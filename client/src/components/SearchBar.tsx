@@ -1,38 +1,45 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import useCpuContext from "../hooks/useCpuContext";
+import { useSearchParams } from "react-router";
 
 // CSS styles
 import "../styles/searchBar.css";
 
-import type { CpuType } from "../types/types";
-
 export default function SearchBar() {
-  const { uiState, uiDispatch, dataState, dataDispatch } = useCpuContext();
+  const { uiState, uiDispatch } = useCpuContext();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  useEffect(() => {
-    if (!uiState.showSearch) {
-      uiDispatch({
-        type: "SET_SEARCH",
-        payload: "",
-      });
-    }
-  }, [uiState.showSearch, uiDispatch]);
+  const [searchTerm, setSearchTerm] = useState<string>(searchParams.get("search") || "");
 
-  function handleSearch(searchTerm: string) {
-    uiDispatch({
-      type: "SET_SEARCH",
-      payload: searchTerm,
-    });
+  // Set the search term into the URL params
+  function handleSearch(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-    // Filter the list based on the search term
-    dataDispatch({
-      type: "SET_FOUND",
-      payload: dataState.cpus.filter((cpu: CpuType) => {
-        return `${cpu.manufacturer} ${cpu.model}`
-          .toLowerCase()
-          .includes(searchTerm.toLowerCase());
-      }),
-    });
+    // Get the current cards per page value if available
+    const limit = searchParams.get("limit") || "8";
+
+    // Set the search term into the URL params and reset the current page to the first one
+    setSearchParams({ search: searchTerm, page: "1",  limit });
+  }
+
+  // Triggers when showing the search bar
+  function handleShow() {
+    // Get the current search term if available
+    const search = searchParams.get("search") || "";
+    setSearchTerm(search);
+    
+    uiDispatch({ type: "TOGGLE_SEARCH" });
+  }
+
+  // Triggers when clicking on Cancel to hide the search bar
+  function handleHide() {
+    // Get the current cards per page value if available
+    const limit = searchParams.get("limit") || "8";
+
+    // Remove the search term from the URL params and return to the first page
+    setSearchParams({ page: "1",  limit });
+
+    uiDispatch({ type: "TOGGLE_SEARCH" });
   }
 
   return (
@@ -40,19 +47,28 @@ export default function SearchBar() {
       <button
         id="show-search-button"
         type="button"
-        onClick={() => uiDispatch({ type: "TOGGLE_SEARCH" })}
+        onClick={() => !uiState.showSearch ? handleShow() : handleHide()}
       >
         {uiState.showSearch ? "Cancel" : "Search"}
       </button>
       {uiState.showSearch && (
-        <form>
+        <form 
+          onSubmit={(event) => handleSearch(event)}
+          className="search-form"
+        >
           <input
             type="search"
             id="search-bar-input"
-            placeholder="Search"
-            value={uiState.searchCpu}
-            onChange={(e) => handleSearch(e.target.value.trimStart())}
+            placeholder="Enter search term..."
+            defaultValue={searchParams.get("search") || ""}
+            onChange={(e) => setSearchTerm(e.target.value.trimStart())}
           />
+          <button
+            id="submit-search-button"
+            type="submit"
+          >
+            Search
+          </button>
         </form>
       )}
     </div>
