@@ -1,27 +1,25 @@
 import axios from "axios";
 
 // TypeScript types
-import type { NewCpu, CpuType } from "../types/types";
+import type { NewCpu, CpuType, GetAllResponse } from "../types/types";
 
-const baseUrl = "/api/cpus";
-
-const getAll = async () => {
-  const response = await axios.get<CpuType[]>(baseUrl);
+const getAll = async (baseUrl: string) => {
+  const response = await axios.get<GetAllResponse>(baseUrl);
   return response.data;
 };
 
 const create = async (newObject: NewCpu) => {
-  const response = await axios.post<CpuType>(baseUrl, newObject);
+  const response = await axios.post<CpuType>("/api/cpus", newObject);
   return response.data;
 };
 
 const update = async (id: number, newObject: NewCpu) => {
-  const response = await axios.put<CpuType>(`${baseUrl}/${id}`, newObject);
+  const response = await axios.put<CpuType>(`/api/cpus/${id}`, newObject);
   return response.data;
 };
 
 const remove = async (id: number) => {
-  await axios.delete(`${baseUrl}/${id}`);
+  await axios.delete(`/api/cpus/${id}`);
   return;
 };
 
