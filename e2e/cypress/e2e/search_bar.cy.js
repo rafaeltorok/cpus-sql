@@ -76,6 +76,12 @@ describe("the search bar", function () {
       // Type on the field
       cy.get("#search-bar-input").type(searchTerm);
 
+      // Submit the search term
+      cy.get('#submit-search-button').click();
+
+      // Wait for the list to finish loading
+      cy.get(".dialog-message").should("not.be.visible");
+
       // Filter all related processors form the original list
       const filteredProcessors = processors.filter((p) => {
         `${p.manufacturer} ${p.model}`.toLowerCase().includes(searchTerm)
@@ -101,6 +107,12 @@ describe("the search bar", function () {
       // Type on the field
       cy.get("#search-bar-input").type("amd ryzen 5 5600x");
 
+      // Submit the search term
+      cy.get('#submit-search-button').click();
+
+      // Wait for the list to finish loading
+      cy.get(".dialog-message").should("not.be.visible");
+
       // Assert the processor was found
       cy.contains("AMD Ryzen 5 5600X").should("be.visible");
     });
@@ -111,6 +123,12 @@ describe("the search bar", function () {
 
       // Type on the field
       cy.get("#search-bar-input").type("5600");
+
+      // Submit the search term
+      cy.get('#submit-search-button').click();
+
+      // Wait for the list to finish loading
+      cy.get(".dialog-message").should("not.be.visible");
 
       // Assert the processor was found
       cy.contains("AMD Ryzen 5 5600X").should("be.visible");
@@ -124,6 +142,12 @@ describe("the search bar", function () {
 
       // Type on the field
       cy.get("#search-bar-input").type(searchTerm);
+
+      // Submit the search term
+      cy.get('#submit-search-button').click();
+
+      // Wait for the list to finish loading
+      cy.get(".dialog-message").should("not.be.visible");
 
       // Filter all related processors form the original list
       const filteredProcessors = processors.filter((p) => {
@@ -149,6 +173,12 @@ describe("the search bar", function () {
 
       // Type on the field
       cy.get("#search-bar-input").type("no results");
+
+      // Submit the search term
+      cy.get('#submit-search-button').click();
+
+      // Wait for the list to finish loading
+      cy.get(".dialog-message").should("not.be.visible");
 
       // Assert the message is being correctly displayed
       cy.contains(/no cpus were found/i).should("be.visible");
