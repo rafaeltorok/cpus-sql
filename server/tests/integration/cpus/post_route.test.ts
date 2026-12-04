@@ -67,7 +67,7 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors + 1);
     });
 
-    test("returns all specifications within the response", async () => {
+    test("should return all specifications within the response", async () => {
       // Get a sample processor to be added
       const cpu = processors[0];
 
@@ -201,7 +201,7 @@ describe("POST /api/cpus", () => {
   });
 
   describe("Invalid processor data", () => {
-    test("returns a proper status code and error messages with an empty request body", async () => {
+    test("should return a proper status code and error messages with an empty request body", async () => {
       // Get the initial list of processors
       const initialProcessors = await getCount();
 
@@ -221,7 +221,7 @@ describe("POST /api/cpus", () => {
       assert.ok(postResponse.body.error.length > 0);
     });
 
-    test("returns error messages with an invalid processor name", async () => {
+    test("should return error messages with an invalid processor name", async () => {
       const invalidData = {
         ...processors[0],
         manufacturer: "",
@@ -245,11 +245,11 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there are error messages within the response
-      assert.ok(postResponse.body.error.includes("Manufacturer is required"));
-      assert.ok(postResponse.body.error.includes("Model is required"));
+      assert.ok(postResponse.body.error.includes("Manufacturer name is required"));
+      assert.ok(postResponse.body.error.includes("Model name is required"));
     });
 
-    test("returns an error message with a zero value", async () => {
+    test("should return an error message with a zero value", async () => {
       const invalidData = {
         ...processors[0],
         cores: 0,
@@ -272,10 +272,10 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid amount of cores"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be at least 1"));
     });
 
-    test("returns an error message with a negative value", async () => {
+    test("should return an error message with a negative value", async () => {
       const invalidData = {
         ...processors[0],
         cores: -1,
@@ -298,10 +298,10 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid amount of cores"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be at least 1"));
     });
 
-    test("returns an error message with a non-numeric value", async () => {
+    test("should return an error message with a non-numeric value", async () => {
       const invalidData = {
         ...processors[0],
         cores: "8",
@@ -324,10 +324,10 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid core amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be an integer number"));
     });
 
-    test("returns an error message with a null value", async () => {
+    test("should return an error message with a null value", async () => {
       const invalidData = {
         ...processors[0],
         cores: null,
@@ -350,10 +350,10 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid core amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be an integer number"));
     });
 
-    test("returns an error message with an undefined value", async () => {
+    test("should return an error message with an undefined value", async () => {
       const { cores, ...otherFields } = processors[0];
 
       // Get the initial list of processors
@@ -373,10 +373,10 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid core amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be an integer number"));
     });
 
-    test("returns error messages with decimal values on integer fields", async () => {
+    test("should return error messages with decimal values on integer fields", async () => {
       const cpu = {
         ...processors[0],
         cores: 0.1,
@@ -401,9 +401,9 @@ describe("POST /api/cpus", () => {
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there are error messages within the response
-      assert.ok(postResponse.body.error.includes("Invalid amount of cores"));
-      assert.ok(postResponse.body.error.includes("Invalid amount of threads"));
-      assert.ok(postResponse.body.error.includes("Invalid TDP amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be at least 1"));
+      assert.ok(postResponse.body.error.includes("Number of threads must be at least 1"));
+      assert.ok(postResponse.body.error.includes("TDP value must be a positive number in watts"));
     });
   });
 });
