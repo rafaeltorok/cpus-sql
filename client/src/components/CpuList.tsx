@@ -11,21 +11,18 @@ interface CpuListProps {
 }
 
 export default function CpuList({ scrollToIndex }: CpuListProps) {
-  const { uiState, dataState } = useCpuContext();
+  const { dataState } = useCpuContext();
 
   if (dataState.loading) return <h2>Loading CPUs, please wait...</h2>;
 
   if (dataState.error) return <h2>Error: {dataState.error}</h2>;
 
-  // Filter the list based on the search term, if available
-  const cpusData = uiState.searchCpu ? dataState.cpusFound : dataState.cpus;
-
   return (
     <>
-      {cpusData.length === 0 ? (
+      {dataState.cpus.length === 0 ? (
         <h2>No CPUs were found</h2>
       ) : (
-        cpusData.map((cpu: CpuType) => (
+        dataState.cpus.map((cpu: CpuType) => (
           <div key={cpu.id}>
             <Cpu cpu={cpu} />
             <button

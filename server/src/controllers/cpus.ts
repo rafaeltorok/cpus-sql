@@ -1,4 +1,5 @@
 import express from "express";
+import { Op, Sequelize } from "sequelize";
 
 // Models
 import Cpu from "../models/cpu.js";
@@ -6,21 +7,59 @@ import Cpu from "../models/cpu.js";
 // Middleware
 import validateId from "../middleware/validators/validateId.js";
 import validateCpu from "../middleware/validators/cpuValidator.js";
+import validateUpdate from "../middleware/validators/updateValidator.js";
 
 // TypeScript types
 import type { Request, Response, NextFunction } from "express";
 import type { NewCpu } from "../../types/types.js";
+import type { FindOptions } from "sequelize";
 
+// Instantiate the Express router
 const cpusRouter = express.Router();
 
 // GET all data
 cpusRouter.get(
   "/",
-  async (_req: Request, res: Response, next: NextFunction) => {
+  async (
+    req: Request<{ limit?: string; offset?: string; search?: string }>,
+    res: Response,
+    next: NextFunction,
+  ) => {
     try {
-      const data = await Cpu.findAll({
-        order: ["id"],
+      const { limit, offset, search } = req.query;
+      const options: FindOptions = {};
+
+      // Include the amount of items per page
+      if (Number(limit) >= 0) {
+        options.limit = Number(limit);
+      }
+
+      // Include the offset to define the current page
+      if (Number(offset) >= 0) {
+        options.offset = Number(offset);
+      }
+
+      // Filters based on a search term, if available
+      if (typeof search === "string" && search.trim()) {
+        options.where = Sequelize.where(
+          Sequelize.fn(
+            "concat",
+            Sequelize.col("manufacturer"),
+            " ",
+            Sequelize.col("model"),
+          ),
+          {
+            [Op.iLike]: `%${search}%`,
+          },
+        );
+      }
+
+      // Send the database query, with the options defined above
+      const data = await Cpu.findAndCountAll({
+        order: ["id", "model"],
+        ...options,
       });
+
       return res.status(200).json(data);
     } catch (err: unknown) {
       next(err);
@@ -100,29 +139,16 @@ cpusRouter.post(
 );
 
 // PUT (updates) an item
-cpusRouter.put(
+cpusRouter.patch(
   "/:id",
   validateId,
-  validateCpu,
+  validateUpdate,
   async (
     req: Request<{ id: string }, unknown, NewCpu>,
     res: Response,
     next: NextFunction,
   ) => {
     try {
-      const {
-        manufacturer,
-        model,
-        cores,
-        threads,
-        cache,
-        baseclock,
-        boostclock,
-        architecture,
-        mbsocket,
-        tdp,
-      } = req.body;
-
       // Get the CPU to be updated from the database
       const cpuToUpdate = await Cpu.findByPk(req.params.id);
 
@@ -130,19 +156,14 @@ cpusRouter.put(
         return res.status(404).end();
       }
 
+      // Include the updated fields with the other ones
+      const updatedData = {
+        ...cpuToUpdate,
+        ...req.body,
+      };
+
       // Update the object with the new data
-      await cpuToUpdate.update({
-        manufacturer,
-        model,
-        cores,
-        threads,
-        cache,
-        baseclock,
-        boostclock,
-        architecture,
-        mbsocket,
-        tdp,
-      });
+      await cpuToUpdate.update(updatedData);
 
       return res.status(200).json(cpuToUpdate);
     } catch (err: unknown) {

@@ -1,11 +1,11 @@
 import type { UiState, UiActions } from "../types/context";
 
 export const initialUiState: UiState = {
-  searchCpu: "",
   showSearch: false,
   showAll: false,
   showAddForm: false,
   showIndex: false,
+  totalPages: 1,
   loadingMessage: false,
   notificationMessage: false,
   confirmationMessage: false,
@@ -14,11 +14,6 @@ export const initialUiState: UiState = {
 
 const uiReducer = (state: UiState, action: UiActions): UiState => {
   switch (action.type) {
-    case "SET_SEARCH":
-      return {
-        ...state,
-        searchCpu: action.payload,
-      };
     case "TOGGLE_SEARCH":
       return {
         ...state,
@@ -38,6 +33,11 @@ const uiReducer = (state: UiState, action: UiActions): UiState => {
       return {
         ...state,
         showIndex: !state.showIndex,
+      };
+    case "SET_TOTAL_PAGES":
+      return {
+        ...state,
+        totalPages: action.payload,
       };
     case "TOGGLE_LOADING_MESSAGE":
       return {

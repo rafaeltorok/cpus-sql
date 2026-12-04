@@ -2,7 +2,6 @@ import type { DataState, DataActions } from "../types/context";
 
 export const initialDataState: DataState = {
   cpus: [],
-  cpusFound: [],
   loading: false,
   error: null,
   cpuSelected: null,
@@ -27,11 +26,6 @@ const dataReducer = (state: DataState, action: DataActions): DataState => {
         ...state,
         loading: false,
         error: action.payload,
-      };
-    case "SET_FOUND":
-      return {
-        ...state,
-        cpusFound: action.payload,
       };
     case "ADD_CPU":
       return {

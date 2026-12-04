@@ -14,17 +14,30 @@
   font-size: 1.2rem;
 }
 
+.search-form {
+  display: flex;
+  padding: 0 1rem;
+}
+
 #search-bar-input {
-  margin-top: 0.5rem;
+  min-width: 0;
   padding: 1rem;
-  width: 95%;
-  border-radius: 0.5rem;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
   font-size: 1rem;
   box-sizing: border-box;
   font-family: "digital-dreamers";
+  flex: 3;
 }
 
 #search-bar-input:focus {
   outline: none;
   box-shadow: 0 0 0 2px #222;
+}
+
+#submit-search-button {
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  box-sizing: border-box;
+  flex: 1;
 }

@@ -2,11 +2,11 @@ import type React from "react";
 import type { CpuType, NewCpu } from "./types";
 
 export type UiState = {
-  searchCpu: string;
   showSearch: boolean;
   showAll: boolean;
   showAddForm: boolean;
   showIndex: boolean;
+  totalPages: number;
   loadingMessage: boolean;
   notificationMessage: boolean;
   confirmationMessage: boolean;
@@ -14,11 +14,11 @@ export type UiState = {
 };
 
 export type UiActions =
-  | { type: "SET_SEARCH"; payload: string }
   | { type: "TOGGLE_SEARCH" }
   | { type: "TOGGLE_SHOW_ALL" }
   | { type: "TOGGLE_ADD_FORM" }
   | { type: "TOGGLE_INDEX" }
+  | { type: "SET_TOTAL_PAGES"; payload: number }
   | { type: "TOGGLE_LOADING_MESSAGE"; payload: boolean }
   | { type: "TOGGLE_NOTIFICATION_MESSAGE"; payload: boolean }
   | { type: "TOGGLE_CONFIRMATION_MESSAGE"; payload: boolean }
@@ -26,7 +26,6 @@ export type UiActions =
 
 export type DataState = {
   cpus: CpuType[];
-  cpusFound: CpuType[];
   loading: boolean;
   error: string | null;
   cpuSelected: CpuType | null;
@@ -36,7 +35,6 @@ export type DataActions =
   | { type: "FETCH_START" }
   | { type: "FETCH_SUCCESS"; payload: CpuType[] }
   | { type: "FETCH_FAILURE"; payload: string }
-  | { type: "SET_FOUND"; payload: CpuType[] }
   | { type: "ADD_CPU"; payload: CpuType }
   | { type: "SELECT_CPU"; payload: CpuType | null };
 

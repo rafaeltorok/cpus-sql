@@ -27,3 +27,8 @@ export interface NewCpu {
 export interface CpuType extends NewCpu {
   id: number;
 }
+
+export interface GetAllResponse {
+  count: number;
+  rows: CpuType[];
+}

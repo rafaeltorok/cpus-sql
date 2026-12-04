@@ -16,6 +16,8 @@ export async function setupDb() {
 
 // Close the connection and remove all tables
 export async function dbCleanup() {
+  const queryInterface = sequelize.getQueryInterface();
   await sequelize.drop();
+  await queryInterface.dropTable("migrations");
   await sequelize.close();
 }

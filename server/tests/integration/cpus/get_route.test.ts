@@ -15,39 +15,50 @@ import Cpu from "../../../build/src/models/cpu.js";
 import processors from "../fixtures/processors.ts";
 
 // TypeScript types
-import type { CpuType } from "../../../types/types.ts";
+import type { CpuType, NewCpu } from "../../../types/types.ts";
 
 const api = supertest(app);
 
-before(async () => {
-  // Connect to the PostgreSQL database
-  await setupDb();
+describe("GET all and GET by ID routes", () => {
+  before(async () => {
+    // Connect to the PostgreSQL database
+    await setupDb();
 
-  // Clear all previous data
-  await Cpu.truncate({ restartIdentity: true });
+    // Clear all previous data
+    await Cpu.truncate({ restartIdentity: true });
 
-  // Add sample data for testing
-  for (const processor of processors) {
-    await api
-      .post("/api/cpus")
-      .send(processor)
-      .expect(201)
-      .expect("Content-Type", /application\/json/);
-  }
-});
+    // Add sample data for testing
+    for (const processor of processors) {
+      await api
+        .post("/api/cpus")
+        .send(processor)
+        .expect(201)
+        .expect("Content-Type", /application\/json/);
+    }
+  });
 
-// Clear all table data after the test suite finishes
-after(async () => {
-  await dbCleanup();
-});
+  // Clear all table data after the test suite finishes
+  after(async () => {
+    await dbCleanup();
+  });
 
-describe("the CPUs GET route", () => {
   describe("GET /api/cpus", () => {
     test("returns a json response", async () => {
       await api
         .get("/api/cpus")
         .expect(200)
         .expect("Content-Type", /application\/json/);
+    });
+
+    test("the total count for all objects is correctly returned", async () => {
+      // Get all available processors
+      const getResponse = await api
+        .get("/api/cpus")
+        .expect(200)
+        .expect("Content-Type", /application\/json/);
+
+      // Confirm the count matches the same amount of sample data
+      assert.strictEqual(getResponse.body.count, processors.length);
     });
 
     test("returns all processors", async () => {
@@ -58,7 +69,7 @@ describe("the CPUs GET route", () => {
         .expect("Content-Type", /application\/json/);
 
       // Confirm all items have been returned
-      assert.strictEqual(getResponse.body.length, processors.length);
+      assert.strictEqual(getResponse.body.rows.length, processors.length);
     });
 
     test("all specifications should be present", async () => {
@@ -68,7 +79,7 @@ describe("the CPUs GET route", () => {
         .expect("Content-Type", /application\/json/);
 
       // Remove the id fields for each
-      const returnedList: CpuType[] = getResponse.body.map(
+      const returnedList: CpuType[] = getResponse.body.rows.map(
         (processor: CpuType) => {
           const { id, ...otherFields } = processor;
           return otherFields;
@@ -86,7 +97,7 @@ describe("the CPUs GET route", () => {
         .expect("Content-Type", /application\/json/);
 
       // Filter the correct processor form the returned list
-      const returnedProcessor: CpuType = getResponse.body.find(
+      const returnedProcessor: CpuType = getResponse.body.rows.find(
         (processor: CpuType) => processor.model === "Core i9-10900K",
       );
 
@@ -95,7 +106,7 @@ describe("the CPUs GET route", () => {
 
       // Get the original data to be compared with
       const originalProcessor = processors.find(
-        (processor: CpuType) => processor.model === "Core i9-10900K",
+        (processor: NewCpu) => processor.model === "Core i9-10900K",
       );
 
       // Confirm the values are correct
@@ -111,7 +122,7 @@ describe("the CPUs GET route", () => {
       // Confirm the order is the same as the sample test data
       for (let i = 0; i < processors.length; i++) {
         // Remove the id field
-        const { id, ...otherFields }: CpuType = getResponse.body[i];
+        const { id, ...otherFields }: CpuType = getResponse.body.rows[i];
         assert.deepStrictEqual(otherFields, processors[i]);
       }
     });

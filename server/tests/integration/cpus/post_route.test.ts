@@ -15,31 +15,31 @@ import Cpu from "../../../build/src/models/cpu.js";
 import processors from "../fixtures/processors.ts";
 
 // TypeScript types
-import type { CpuType } from "../../../types/types.ts";
+import type { NewCpu } from "../../../types/types.ts";
 
 const api = supertest(app);
 
 // Helper functions
-async function getAmount(): Promise<number> {
+async function getCount(): Promise<number> {
   const response = await api
     .get("/api/cpus")
     .expect(200)
     .expect("Content-Type", /application\/json/);
 
-  return response.body.length;
+  return response.body.count;
 }
 
-before(async () => {
-  // Connect to the PostgreSQL database
-  await setupDb();
-});
-
-// Clear all table data after the test suite finishes
-after(async () => {
-  await dbCleanup();
-});
-
 describe("POST /api/cpus", () => {
+  before(async () => {
+    // Connect to the PostgreSQL database
+    await setupDb();
+  });
+
+  // Clear all table data after the test suite finishes
+  after(async () => {
+    await dbCleanup();
+  });
+
   beforeEach(async () => {
     // Clear all previous data
     await Cpu.truncate({ restartIdentity: true });
@@ -51,23 +51,23 @@ describe("POST /api/cpus", () => {
       const cpu = processors[0];
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
-      const postResponse = await api
+      await api
         .post("/api/cpus")
         .send(cpu)
         .expect(201)
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has been increased
       assert.strictEqual(currentProcessors, initialProcessors + 1);
     });
 
-    test("returns all specifications within the response", async () => {
+    test("should return all specifications within the response", async () => {
       // Get a sample processor to be added
       const cpu = processors[0];
 
@@ -96,7 +96,7 @@ describe("POST /api/cpus", () => {
       }
 
       // Get the current amount of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the total number of processors is present
       assert.deepStrictEqual(processors.length, currentProcessors);
@@ -105,7 +105,7 @@ describe("POST /api/cpus", () => {
     test("a float value for the cache should be valid", async () => {
       // Get a sample processor to be added
       const originalProcessor = processors.find(
-        (processor: CpuType) => processor.model === "Core i9-10900K",
+        (processor: NewCpu) => processor.model === "Core i9-10900K",
       );
 
       // Add the processor
@@ -135,7 +135,7 @@ describe("POST /api/cpus", () => {
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -145,7 +145,7 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has been increased
       assert.strictEqual(currentProcessors, initialProcessors + 1);
@@ -160,7 +160,7 @@ describe("POST /api/cpus", () => {
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       await api
@@ -170,7 +170,7 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has been increased
       assert.strictEqual(currentProcessors, initialProcessors + 1);
@@ -180,7 +180,7 @@ describe("POST /api/cpus", () => {
       const { tdp, ...otherFields } = processors[0];
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -190,7 +190,7 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has been increased
       assert.strictEqual(currentProcessors, initialProcessors + 1);
@@ -201,9 +201,9 @@ describe("POST /api/cpus", () => {
   });
 
   describe("Invalid processor data", () => {
-    test("returns a proper status code and error messages with an empty request body", async () => {
+    test("should return a proper status code and error messages with an empty request body", async () => {
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -212,7 +212,7 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
@@ -221,7 +221,7 @@ describe("POST /api/cpus", () => {
       assert.ok(postResponse.body.error.length > 0);
     });
 
-    test("returns error messages with an invalid processor name", async () => {
+    test("should return error messages with an invalid processor name", async () => {
       const invalidData = {
         ...processors[0],
         manufacturer: "",
@@ -229,7 +229,7 @@ describe("POST /api/cpus", () => {
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -239,24 +239,24 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there are error messages within the response
-      assert.ok(postResponse.body.error.includes("Manufacturer is required"));
-      assert.ok(postResponse.body.error.includes("Model is required"));
+      assert.ok(postResponse.body.error.includes("Manufacturer name is required"));
+      assert.ok(postResponse.body.error.includes("Model name is required"));
     });
 
-    test("returns an error message with a zero value", async () => {
+    test("should return an error message with a zero value", async () => {
       const invalidData = {
         ...processors[0],
         cores: 0,
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -266,23 +266,23 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid amount of cores"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be at least 1"));
     });
 
-    test("returns an error message with a negative value", async () => {
+    test("should return an error message with a negative value", async () => {
       const invalidData = {
         ...processors[0],
         cores: -1,
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -292,23 +292,23 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid amount of cores"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be at least 1"));
     });
 
-    test("returns an error message with a non-numeric value", async () => {
+    test("should return an error message with a non-numeric value", async () => {
       const invalidData = {
         ...processors[0],
         cores: "8",
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -318,23 +318,23 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid core amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be an integer number"));
     });
 
-    test("returns an error message with a null value", async () => {
+    test("should return an error message with a null value", async () => {
       const invalidData = {
         ...processors[0],
         cores: null,
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -344,20 +344,20 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid core amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be an integer number"));
     });
 
-    test("returns an error message with an undefined value", async () => {
+    test("should return an error message with an undefined value", async () => {
       const { cores, ...otherFields } = processors[0];
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -367,16 +367,16 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there is an error message within the response
-      assert.ok(postResponse.body.error.includes("Invalid core amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be an integer number"));
     });
 
-    test("returns error messages with decimal values on integer fields", async () => {
+    test("should return error messages with decimal values on integer fields", async () => {
       const cpu = {
         ...processors[0],
         cores: 0.1,
@@ -385,7 +385,7 @@ describe("POST /api/cpus", () => {
       };
 
       // Get the initial list of processors
-      const initialProcessors = await getAmount();
+      const initialProcessors = await getCount();
 
       // Add a new processor
       const postResponse = await api
@@ -395,15 +395,15 @@ describe("POST /api/cpus", () => {
         .expect("Content-Type", /application\/json/);
 
       // Get the current list of processors
-      const currentProcessors = await getAmount();
+      const currentProcessors = await getCount();
 
       // Confirm the amount of processors has not changed
       assert.strictEqual(currentProcessors, initialProcessors);
 
       // Assert there are error messages within the response
-      assert.ok(postResponse.body.error.includes("Invalid amount of cores"));
-      assert.ok(postResponse.body.error.includes("Invalid amount of threads"));
-      assert.ok(postResponse.body.error.includes("Invalid TDP amount"));
+      assert.ok(postResponse.body.error.includes("Number of cores must be at least 1"));
+      assert.ok(postResponse.body.error.includes("Number of threads must be at least 1"));
+      assert.ok(postResponse.body.error.includes("TDP value must be a positive number in watts"));
     });
   });
 });
