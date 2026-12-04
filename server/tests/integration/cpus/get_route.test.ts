@@ -19,29 +19,29 @@ import type { CpuType, NewCpu } from "../../../types/types.ts";
 
 const api = supertest(app);
 
-before(async () => {
-  // Connect to the PostgreSQL database
-  await setupDb();
+describe("GET all and GET by ID routes", () => {
+  before(async () => {
+    // Connect to the PostgreSQL database
+    await setupDb();
 
-  // Clear all previous data
-  await Cpu.truncate({ restartIdentity: true });
+    // Clear all previous data
+    await Cpu.truncate({ restartIdentity: true });
 
-  // Add sample data for testing
-  for (const processor of processors) {
-    await api
-      .post("/api/cpus")
-      .send(processor)
-      .expect(201)
-      .expect("Content-Type", /application\/json/);
-  }
-});
+    // Add sample data for testing
+    for (const processor of processors) {
+      await api
+        .post("/api/cpus")
+        .send(processor)
+        .expect(201)
+        .expect("Content-Type", /application\/json/);
+    }
+  });
 
-// Clear all table data after the test suite finishes
-after(async () => {
-  await dbCleanup();
-});
+  // Clear all table data after the test suite finishes
+  after(async () => {
+    await dbCleanup();
+  });
 
-describe("the CPUs GET route", () => {
   describe("GET /api/cpus", () => {
     test("returns a json response", async () => {
       await api
