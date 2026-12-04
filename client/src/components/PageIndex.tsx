@@ -21,9 +21,6 @@ export default function PageIndex() {
     }
   };
 
-  // Filter the list based on the search term, if available
-  const cpusData = uiState.searchCpu ? dataState.cpusFound : dataState.cpus;
-
   return (
     <div id="page-index-container">
       <button
@@ -36,7 +33,7 @@ export default function PageIndex() {
       {uiState.showIndex && (
         <div className="index-list-container">
           <ul className="index-list">
-            {cpusData.map((cpu) => (
+            {dataState.cpus.map((cpu) => (
               <li key={cpu.id}>
                 <button
                   className="index-item-button"
