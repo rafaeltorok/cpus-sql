@@ -15,7 +15,11 @@ Cpu.init(
       allowNull: false,
       validate: {
         notNull: {
-          msg: "Manufacturer is required",
+          msg: "Manufacturer name is required",
+        },
+        len: {
+          args: [3, 64],
+          msg: "Manufacturer name must be at least 3 chars long",
         },
       },
     },
@@ -24,7 +28,11 @@ Cpu.init(
       allowNull: false,
       validate: {
         notNull: {
-          msg: "Model is required",
+          msg: "Model name is required",
+        },
+        len: {
+          args: [3, 64],
+          msg: "Model name must be at least 3 chars long",
         },
       },
     },
@@ -33,14 +41,14 @@ Cpu.init(
       allowNull: false,
       validate: {
         isInt: {
-          msg: "Invalid core amount",
+          msg: "Number of cores must be an integer number",
         },
         min: {
           args: [1],
-          msg: "Invalid amount of cores",
+          msg: "Number of cores must be at least 1",
         },
         notNull: {
-          msg: "Cores is required",
+          msg: "Number of cores is required",
         },
       },
     },
@@ -49,14 +57,14 @@ Cpu.init(
       allowNull: false,
       validate: {
         isInt: {
-          msg: "Invalid thread amount",
+          msg: "Number of threads must be an integer number",
         },
         min: {
           args: [1],
-          msg: "Invalid amount of threads",
+          msg: "Number of threads must be at least 1",
         },
         notNull: {
-          msg: "Threads is required",
+          msg: "Number of threads is required",
         },
       },
     },
@@ -65,14 +73,14 @@ Cpu.init(
       allowNull: false,
       validate: {
         isFloat: {
-          msg: "Invalid cache format",
+          msg: "The cache must be a valid amount in MB",
         },
         min: {
           args: [0.1],
-          msg: "Invalid cache amount",
+          msg: "The cache amount cannot be less than 0.1MB",
         },
         notNull: {
-          msg: "Cache is required",
+          msg: "Cache amount is required",
         },
       },
     },
@@ -81,14 +89,14 @@ Cpu.init(
       allowNull: false,
       validate: {
         isFloat: {
-          msg: "Invalid core clock format",
+          msg: "The base clock speed must be a valid number measured in GHz",
         },
         min: {
           args: [0.1],
-          msg: "Invalid clock speed",
+          msg: "The base clock speed must be at least 0.1GHz",
         },
         notNull: {
-          msg: "Base Clock is required",
+          msg: "Base Clock speed is required",
         },
       },
     },
@@ -97,14 +105,14 @@ Cpu.init(
       allowNull: false,
       validate: {
         isFloat: {
-          msg: "Invalid core clock format",
+          msg: "The boost clock speed must be a valid number measured in GHz",
         },
         min: {
           args: [0.1],
-          msg: "Invalid clock speed",
+          msg: "The boost clock speed must be at least 0.1GHz",
         },
         notNull: {
-          msg: "Boost Clock is required",
+          msg: "Boost Clock speed is required",
         },
       },
     },
@@ -113,7 +121,11 @@ Cpu.init(
       allowNull: false,
       validate: {
         notNull: {
-          msg: "Processor architecture is required",
+          msg: "Architecture name is required",
+        },
+        len: {
+          args: [3, 64],
+          msg: "Architecture name must be at least 3 chars long",
         },
       },
     },
@@ -124,6 +136,10 @@ Cpu.init(
         notNull: {
           msg: "Motherboard socket is required",
         },
+        len: {
+          args: [3, 64],
+          msg: "Motherboard socket must be at least 3 chars long",
+        },
       },
     },
     tdp: {
@@ -131,11 +147,11 @@ Cpu.init(
       allowNull: true,
       validate: {
         isInt: {
-          msg: "Invalid TDP format",
+          msg: "TDP must be a valid number measured in watts",
         },
         min: {
           args: [0],
-          msg: "Invalid TDP amount",
+          msg: "TDP value must be a positive number in watts",
         },
       },
     },
