@@ -1,6 +1,6 @@
-import type { CpuType } from "../../../types/types.ts";
+import type { NewCpu } from "../../../types/types.ts";
 
-const processors: CpuType[] = [
+const processors: NewCpu[] = [
   {
     manufacturer: "AMD",
     model: "Ryzen 5 5600X",

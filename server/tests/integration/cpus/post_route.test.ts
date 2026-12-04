@@ -15,7 +15,7 @@ import Cpu from "../../../build/src/models/cpu.js";
 import processors from "../fixtures/processors.ts";
 
 // TypeScript types
-import type { CpuType } from "../../../types/types.ts";
+import type { NewCpu } from "../../../types/types.ts";
 
 const api = supertest(app);
 
@@ -26,7 +26,7 @@ async function getAmount(): Promise<number> {
     .expect(200)
     .expect("Content-Type", /application\/json/);
 
-  return response.body.length;
+  return response.body.count;
 }
 
 before(async () => {
@@ -54,7 +54,7 @@ describe("POST /api/cpus", () => {
       const initialProcessors = await getAmount();
 
       // Add a new processor
-      const postResponse = await api
+      await api
         .post("/api/cpus")
         .send(cpu)
         .expect(201)
@@ -105,7 +105,7 @@ describe("POST /api/cpus", () => {
     test("a float value for the cache should be valid", async () => {
       // Get a sample processor to be added
       const originalProcessor = processors.find(
-        (processor: CpuType) => processor.model === "Core i9-10900K",
+        (processor: NewCpu) => processor.model === "Core i9-10900K",
       );
 
       // Add the processor
