@@ -87,12 +87,11 @@ button:active {
 }
 
 .footer {
+  position: sticky;
+  bottom: 0;
   margin: 0 auto;
   display: flex;
   justify-content: center;
   padding: 1rem;
-
-  @media (max-width: 768px) {
-    background-color: rgba(0, 0, 0, 0.5);
-  }
+  background-color: rgba(0, 0, 0, 0.75);
 }
