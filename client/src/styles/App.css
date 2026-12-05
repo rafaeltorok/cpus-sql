@@ -28,10 +28,9 @@
 .button-area {
   width: 100%;
   max-width: 100%;
-  background-color: rgba(0, 0, 0, 0.75);
+  background-color: rgba(12, 12, 12, 0.5);
   border-radius: 1rem;
   box-sizing: border-box; /* Prevents the are to be wider than the others */
-  margin-bottom: 2rem;
 }
 
 .button-area button {
@@ -84,6 +83,29 @@ button:active {
 
 [id^="intel-"] {
   border-color: rgba(0, 104, 181, 0.75); /* subtle transparent blue */
+}
+
+.items-section-container {
+  max-width: 475px;
+  background-color: rgba(12, 12, 12, 0.65);
+  margin: 1rem auto;
+  margin-bottom: 3rem;
+  padding: 0.5rem;
+  border: 2px solid #222222;
+  border-radius: 1rem;
+}
+
+hr {
+  width: 80%;
+}
+
+#limit-options {
+  font-family: "digital-dreamers";
+  margin: 0.5rem;
+  padding: 0.5rem;
+  background-color: black;
+  color: white;
+  border-radius: 0.5rem;
 }
 
 .footer {

@@ -6,6 +6,7 @@ export const initialUiState: UiState = {
   showAddForm: false,
   showIndex: false,
   totalPages: 1,
+  totalCount: 0,
   loadingMessage: false,
   notificationMessage: false,
   confirmationMessage: false,
@@ -38,6 +39,11 @@ const uiReducer = (state: UiState, action: UiActions): UiState => {
       return {
         ...state,
         totalPages: action.payload,
+      };
+    case "SET_TOTAL_COUNT":
+      return {
+        ...state,
+        totalCount: action.payload,
       };
     case "TOGGLE_LOADING_MESSAGE":
       return {

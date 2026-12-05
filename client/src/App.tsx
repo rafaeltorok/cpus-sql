@@ -13,6 +13,8 @@ import AddCpuForm from "./components/AddForm/AddCpuForm";
 import PageIndex from "./components/PageIndex";
 import SearchBar from "./components/SearchBar";
 import ShowAllButton from "./components/ShowAllButton";
+import Limit from "./components/Limit";
+import Counter from "./components/Counter";
 import PaginationWrapper from "./components/PaginationWrapper";
 import LoadingMessage from "./components/DialogMessages/LoadingMessage";
 import NotificationMessage from "./components/DialogMessages/NotificationMessage";
@@ -75,6 +77,7 @@ export default function App() {
 
         // Set the total number of pages
         const totalPages = Math.ceil(response.count / Number(limit)) || 1;
+        uiDispatch({ type: "SET_TOTAL_COUNT", payload: response.count });
         uiDispatch({ type: "SET_TOTAL_PAGES", payload: totalPages });
 
         // Set the list of available cpus
@@ -275,6 +278,12 @@ export default function App() {
         <PageIndex />
 
         <ShowAllButton />
+
+        <div className="items-section-container">
+          <Limit />
+          <hr />
+          <Counter />
+        </div>
       </nav>
 
       {/* CPUs section */}
