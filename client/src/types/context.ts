@@ -7,6 +7,7 @@ export type UiState = {
   showAddForm: boolean;
   showIndex: boolean;
   totalPages: number;
+  totalCount: number;
   loadingMessage: boolean;
   notificationMessage: boolean;
   confirmationMessage: boolean;
@@ -19,6 +20,7 @@ export type UiActions =
   | { type: "TOGGLE_ADD_FORM" }
   | { type: "TOGGLE_INDEX" }
   | { type: "SET_TOTAL_PAGES"; payload: number }
+  | { type: "SET_TOTAL_COUNT"; payload: number }
   | { type: "TOGGLE_LOADING_MESSAGE"; payload: boolean }
   | { type: "TOGGLE_NOTIFICATION_MESSAGE"; payload: boolean }
   | { type: "TOGGLE_CONFIRMATION_MESSAGE"; payload: boolean }
