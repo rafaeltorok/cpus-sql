@@ -44,13 +44,20 @@ export default function CpuList({ scrollToIndex }: CpuListProps) {
       }
     }
 
-    // Add the event listener to the entire window, 
+    // Add the event listener to the entire window,
     // preventing a certain area from having to be focused
     window.addEventListener("keydown", onKeyDown);
 
     // Remove the listener afterwards
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [setSearchParams, dataState.loading, uiState.totalPages, limit, page, search]);
+  }, [
+    setSearchParams,
+    dataState.loading,
+    uiState.totalPages,
+    limit,
+    page,
+    search,
+  ]);
 
   // Handle touch screen swipe gestures for page navigation
   const swipeHandler = useSwipeable({
@@ -64,7 +71,7 @@ export default function CpuList({ scrollToIndex }: CpuListProps) {
       if (eventData.dir === "Left" && page < uiState.totalPages) {
         setSearchParams({ page: String(page + 1), limit, search });
       }
-    }
+    },
   });
 
   // Display a loading message while the data is being fetched by the API
@@ -74,7 +81,7 @@ export default function CpuList({ scrollToIndex }: CpuListProps) {
   if (dataState.error) return <h2>Error: {dataState.error}</h2>;
 
   return (
-    <div {  ...swipeHandler }>
+    <div {...swipeHandler}>
       {dataState.cpus.length === 0 ? (
         <h2>No CPUs were found</h2>
       ) : (
