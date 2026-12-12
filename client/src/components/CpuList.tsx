@@ -25,7 +25,7 @@ export default function CpuList({ scrollToIndex }: CpuListProps) {
   const search = searchParams.get("search") || "";
 
   // Get the current page number
-  const page = Number(searchParams.get("page"));
+  const page = Number(searchParams.get("page")) || 1;
 
   // Handles keyboard navigation
   useEffect(() => {
