@@ -36,6 +36,18 @@
     "tdp": 120
   },
   {
+    "manufacturer": "AMD",
+    "model": "Ryzen 7 5800X3D",
+    "cores": 8,
+    "threads": 16,
+    "cache": 100,
+    "baseclock": 3.4,
+    "boostclock": 4.5,
+    "architecture": "Zen 3",
+    "mbsocket": "AM4",
+    "tdp": 105
+  },
+  {
     "manufacturer": "Intel",
     "model": "Core i7-4770K",
     "cores": 4,
@@ -81,6 +93,18 @@
     "boostclock": 5.3,
     "architecture": "Comet Lake",
     "mbsocket": "1200",
+    "tdp": 125
+  },
+  {
+    "manufacturer": "Intel",
+    "model": "Core i9-14900K",
+    "cores": 24,
+    "threads": 32,
+    "cache": 68,
+    "baseclock": 3.2,
+    "boostclock": 6,
+    "architecture": "Raptor Lake-R",
+    "mbsocket": "1700",
     "tdp": 125
   }
 ]

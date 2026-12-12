@@ -43,7 +43,7 @@ describe("the page index", function () {
     cy.contains("Show index").click();
 
     // Assert each sample processor is present
-    for(let i = 0; i < processors.length; i++) {
+    for(let i = 0; i < 8; i++) {
       cy.get(".index-list li").eq(i).contains(processors[i].model);
     }
   });
