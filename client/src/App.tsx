@@ -42,7 +42,7 @@ export default function App() {
     const page = searchParams.get("page");
 
     if (
-      typeof Number(page) !== "number" ||
+      Number.isNaN(Number(page)) ||
       Number(page) <= 0 ||
       Number(page) > uiState.totalPages
     ) {
