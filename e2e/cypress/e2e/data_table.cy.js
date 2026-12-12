@@ -65,4 +65,106 @@ describe("testing the CPU data table", function () {
     // Confirm the data table has been removed from the list
     cy.get(`${processor.manufacturer} ${processor.model}`).should("not.exist");
   });
+
+  describe("the table Edit mode", function () {
+    it("the mode can be activated", function () {
+      const processor = processors.find((p) => p.model === "Ryzen 5 5600X");
+
+      // Expand the data table
+      showCpuData(`${processor.manufacturer} ${processor.model}`);
+
+      // Activate the Edit mode
+      cy.get('#edit-mode-button').click();
+
+      // Confirm the Edit mode button controls are visible
+      cy.get('#confirm-edit-button').should("be.visible");
+      cy.get('#cancel-edit-button').should("be.visible");
+
+      // Confirm all of the input fields are being displayed
+      cy.get('#cores-input').should("be.visible");
+      cy.get('#cache-input').should("be.visible");
+      cy.get('#baseclock-input').should("be.visible");
+      cy.get('#boostclock-input').should("be.visible");
+      cy.get('#architecture-input').should("be.visible");
+      cy.get('#mbsocket-input').should("be.visible");
+      cy.get('#tdp-input').should("be.visible");
+    });
+
+    it("an input field can be typed on", function () {
+      const processor = processors.find((p) => p.model === "Ryzen 5 5600X");
+
+      // Expand the data table
+      showCpuData(`${processor.manufacturer} ${processor.model}`);
+
+      // Activate the Edit mode
+      cy.get('#edit-mode-button').click();
+
+      // Confirm the Edit mode button controls are visible
+      cy.get('#confirm-edit-button').should("be.visible");
+      cy.get('#cancel-edit-button').should("be.visible");
+
+      // Type on a field
+      cy.get('#cores-input').clear().type("1");
+      
+      // Assert the typed value is present
+      cy.get('#cores-input').should("have.value", "1");
+    });
+
+    it("the specs can be updated", function () {
+      const processor = processors.find((p) => p.model === "Ryzen 5 5600X");
+
+      // Expand the data table
+      showCpuData(`${processor.manufacturer} ${processor.model}`);
+
+      // Activate the Edit mode
+      cy.get('#edit-mode-button').click();
+
+      // Type on a field
+      cy.get('#cores-input').clear().type("1");
+
+      // Confirm the changes
+      cy.get('#confirm-edit-button').click();
+
+      // Assert the edited field has been updated
+      checkRowData(/cores \/ threads/i, `1 / ${processor.threads}`);
+    });
+
+    it("an invalid value should be rejected", function () {
+      const processor = processors.find((p) => p.model === "Ryzen 5 5600X");
+
+      // Expand the data table
+      showCpuData(`${processor.manufacturer} ${processor.model}`);
+
+      // Activate the Edit mode
+      cy.get('#edit-mode-button').click();
+
+      // Type on a field
+      cy.get('#cores-input').clear().type("0");
+
+      // Confirm the changes
+      cy.get('#confirm-edit-button').click();
+
+      // Assert a proper error message is displayed
+      cy.contains(/failed to update the cpu specs/i);
+    });
+
+    it("clicking on the cancel button should not update any specs", function () {
+      const processor = processors.find((p) => p.model === "Ryzen 5 5600X");
+
+      // Expand the data table
+      showCpuData(`${processor.manufacturer} ${processor.model}`);
+
+      // Activate the Edit mode
+      cy.get('#edit-mode-button').click();
+
+      // Type on a field
+      cy.get('#cores-input').clear().type("1");
+
+      // Cancel the changes
+      cy.get('#cancel-edit-button').click();
+
+      // Assert the edited field has not been update
+      checkRowData(/cores \/ threads/i, `${processor.cores} / ${processor.threads}`);
+    });
+  });
 });
