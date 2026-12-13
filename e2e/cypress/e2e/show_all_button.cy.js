@@ -36,7 +36,7 @@ describe("the show/hide all data button", function () {
     cy.contains(/show all data/i).click();
 
     // Assert each data table has been expanded
-    for (let i = 0; i < processors.length; i++) {
+    for (let i = 0; i < 8; i++) {
       cy.get(".cpu-data-table")
         .eq(i)
         .then(($table) => {
@@ -62,7 +62,7 @@ describe("the show/hide all data button", function () {
     cy.contains(/hide all data/i).click();
 
     // Assert each data table has been hidden
-    for (let i = 0; i < processors.length; i++) {
+    for (let i = 0; i < 8; i++) {
       cy.get(".cpu-data-table")
       .eq(i)
       .then(($table) => {

@@ -57,7 +57,5 @@ Cypress.Commands.add(
         tdp,
       },
     });
-
-    cy.visit("http://localhost:5173");
   },
 );

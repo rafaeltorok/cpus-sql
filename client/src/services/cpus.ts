@@ -14,7 +14,7 @@ const create = async (newObject: NewCpu) => {
 };
 
 const update = async (id: number, newObject: NewCpu) => {
-  const response = await axios.put<CpuType>(`/api/cpus/${id}`, newObject);
+  const response = await axios.patch<CpuType>(`/api/cpus/${id}`, newObject);
   return response.data;
 };
 
