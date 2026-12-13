@@ -138,7 +138,7 @@ cpusRouter.post(
   },
 );
 
-// PUT (updates) an item
+// PATCH (updates) an item
 cpusRouter.patch(
   "/:id",
   validateId,
@@ -158,7 +158,6 @@ cpusRouter.patch(
 
       // Include the updated fields with the other ones
       const updatedData = {
-        ...cpuToUpdate,
         ...req.body,
       };
 
