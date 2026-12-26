@@ -82,6 +82,7 @@ describe("testing the CPU data table", function () {
 
       // Confirm all of the input fields are being displayed
       cy.get('#cores-input').should("be.visible");
+      cy.get('#threads-input').should("be.visible");
       cy.get('#cache-input').should("be.visible");
       cy.get('#baseclock-input').should("be.visible");
       cy.get('#boostclock-input').should("be.visible");
@@ -127,6 +128,68 @@ describe("testing the CPU data table", function () {
 
       // Assert the edited field has been updated
       checkRowData(/cores \/ threads/i, `1 / ${processor.threads}`);
+    });
+
+    it("both the cores and threads can be updated", function () {
+      const processor = processors.find((p) => p.model === "Ryzen 5 5600X");
+
+      // Expand the data table
+      showCpuData(`${processor.manufacturer} ${processor.model}`);
+
+      // Activate the Edit mode
+      cy.get('#edit-mode-button').click();
+
+      // Type on a field
+      cy.get('#cores-input').clear().type("1");
+      cy.get('#threads-input').clear().type("1");
+
+      // Confirm the changes
+      cy.get('#confirm-edit-button').click();
+
+      // Assert the edited field has been updated
+      checkRowData(/cores \/ threads/i, "1 / 1");
+    });
+
+    it("all specs can be updated at once", function () {
+      const processor = processors.find((p) => p.model === "Ryzen 5 5600X");
+      const newSpecs = {
+        cores: 1,
+        threads: 1,
+        cache: 1,
+        baseclock: 1,
+        boostclock: 1,
+        architecture: "None",
+        mbsocket: "Socket",
+        tdp: 1,
+      }
+
+      // Expand the data table
+      showCpuData(`${processor.manufacturer} ${processor.model}`);
+
+      // Activate the Edit mode
+      cy.get('#edit-mode-button').click();
+
+      // Update all of the specs
+      cy.get('#cores-input').clear().type(newSpecs.cores);
+      cy.get('#threads-input').clear().type(newSpecs.threads);
+      cy.get('#cache-input').clear().type(newSpecs.cache);
+      cy.get('#baseclock-input').clear().type(newSpecs.baseclock);
+      cy.get('#boostclock-input').clear().type(newSpecs.boostclock);
+      cy.get('#architecture-input').clear().type(newSpecs.architecture);
+      cy.get('#mbsocket-input').clear().type(newSpecs.mbsocket);
+      cy.get('#tdp-input').clear().type(newSpecs.tdp);
+
+      // Confirm the changes
+      cy.get('#confirm-edit-button').click();
+
+      // Assert all of the edited fields have been updated
+      checkRowData(/cores \/ threads/i, `${newSpecs.cores} / ${newSpecs.threads}`);
+      checkRowData(/cache/i, `${newSpecs.cache} MB`);
+      checkRowData(/base clock/i, `${newSpecs.baseclock} GHz`);
+      checkRowData(/boost clock/i, `${newSpecs.boostclock} GHz`);
+      checkRowData(/architecture/i, newSpecs.architecture);
+      checkRowData(/socket/i, newSpecs.mbsocket);
+      checkRowData(/tdp/i, `${newSpecs.tdp} W`);
     });
 
     it("an invalid value should be rejected", function () {
