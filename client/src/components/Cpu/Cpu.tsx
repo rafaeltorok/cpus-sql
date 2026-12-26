@@ -3,6 +3,7 @@ import useCpuContext from "../../hooks/useCpuContext";
 
 // Components
 import DataRow from "./DataRow";
+import CoresThreadsRow from "./CoresThreadsRow";
 import TableControls from "./TableControls";
 
 // CSS styles
@@ -80,14 +81,14 @@ export default function Cpu({ cpu }: CpuProps) {
               </th>
             </tr>
 
-            <DataRow
+            <CoresThreadsRow
               rowName="CORES / THREADS"
               rowData={`${cpu.cores} / ${cpu.threads}`}
               cpuHeaderClass={cpuHeaderClass}
               editMode={editMode}
               type="number"
-              dataName="cores"
-              dataValue={cpu.cores}
+              coresValue={cpu.cores}
+              threadsValue={cpu.threads}
               cpuData={cpuData}
               setCpuData={setCpuData}
             />

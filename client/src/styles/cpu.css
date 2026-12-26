@@ -77,6 +77,15 @@
 .edit-mode-row th,
 .edit-mode-row td {
   width: 50%;
+  vertical-align: middle;
+}
+
+.edit-mode-dual-inputs {
+  display: flex;
+  gap: 0.5rem;
+  width: 90%;
+  margin: 0 auto;
+  align-items: center;
 }
 
 .cpu-data-table tbody .edit-mode-row td {
