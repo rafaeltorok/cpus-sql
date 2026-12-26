@@ -130,7 +130,7 @@ export default function Cpu({ cpu }: CpuProps) {
               rowData={`${cpu.architecture}`}
               cpuHeaderClass={cpuHeaderClass}
               editMode={editMode}
-              type="string"
+              type="text"
               dataName="architecture"
               dataValue={cpu.architecture}
               cpuData={cpuData}
@@ -141,7 +141,7 @@ export default function Cpu({ cpu }: CpuProps) {
               rowData={`${cpu.mbsocket}`}
               cpuHeaderClass={cpuHeaderClass}
               editMode={editMode}
-              type="string"
+              type="text"
               dataName="mbsocket"
               dataValue={cpu.mbsocket}
               cpuData={cpuData}
